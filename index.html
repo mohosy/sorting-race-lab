@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sorting Race Lab</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <h1>Sorting Race Lab</h1>
+        <p>Visualize classic sorting algorithms in a fast neon control deck.</p>
+      </header>
+
+      <section class="controls">
+        <label>
+          Algorithm
+          <select id="algorithm">
+            <option value="bubble">Bubble Sort</option>
+            <option value="insertion">Insertion Sort</option>
+            <option value="selection">Selection Sort</option>
+          </select>
+        </label>
+
+        <label>
+          Bars
+          <input id="size" type="range" min="15" max="120" value="50" />
+        </label>
+
+        <label>
+          Speed
+          <input id="speed" type="range" min="1" max="100" value="60" />
+        </label>
+
+        <button id="shuffle">Shuffle</button>
+        <button id="run">Run</button>
+      </section>
+
+      <section id="stats" class="stats">
+        <span>Comparisons: <b id="comparisons">0</b></span>
+        <span>Swaps: <b id="swaps">0</b></span>
+        <span>Status: <b id="status">Idle</b></span>
+      </section>
+
+      <section id="bars" class="bars" aria-label="Sorting bars"></section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

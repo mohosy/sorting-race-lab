@@ -1,0 +1,134 @@
+:root {
+  --bg1: #061226;
+  --bg2: #0b243f;
+  --panel: rgba(7, 22, 43, 0.82);
+  --line: #2f5c87;
+  --text: #def0ff;
+  --muted: #9ebad6;
+  --bar: #53c5ff;
+  --active: #ffc04d;
+  --done: #39e28a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "IBM Plex Sans", "Avenir Next", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 20% 10%, #1c467a 0, transparent 35%),
+    radial-gradient(circle at 85% 95%, #124163 0, transparent 30%),
+    linear-gradient(155deg, var(--bg1), var(--bg2));
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.app {
+  width: min(1050px, 100%);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 28px 55px rgba(0, 0, 0, 0.35);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.2vw, 2.1rem);
+}
+
+.hero p {
+  margin: 8px 0 16px;
+  color: var(--muted);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  color: var(--muted);
+}
+
+select,
+input,
+button {
+  cursor: pointer;
+}
+
+select,
+input[type="range"] {
+  accent-color: #52c0ff;
+}
+
+button {
+  border: 1px solid #3f75aa;
+  background: linear-gradient(180deg, #1f4672, #163455);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-weight: 700;
+}
+
+button:hover {
+  filter: brightness(1.1);
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.stats b {
+  color: var(--text);
+}
+
+.bars {
+  display: flex;
+  align-items: end;
+  gap: 2px;
+  height: min(55vh, 430px);
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(4, 14, 28, 0.8);
+}
+
+.bar {
+  flex: 1;
+  background: linear-gradient(180deg, #87deff, var(--bar));
+  border-radius: 3px 3px 0 0;
+  transition: height 120ms linear, background-color 100ms linear;
+}
+
+.bar.active {
+  background: var(--active);
+}
+
+.bar.done {
+  background: var(--done);
+}
+
+@media (max-width: 700px) {
+  .bars {
+    height: 300px;
+  }
+}
